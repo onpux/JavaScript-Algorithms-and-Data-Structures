@@ -1,158 +1,502 @@
+
+/* =========================================================
+   1. GLOBAL STYLES
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   padding: 0;
-  font-family: 'Segoe UI', Arial, sans-serif;
-  background: linear-gradient(120deg, #0b3d0b 0%, #1b5e20 100%);
   min-height: 100vh;
   overflow-x: hidden;
+
+  font-family: 'Segoe UI', Arial, sans-serif;
+
+  background: linear-gradient(
+    120deg,
+    #0b3d0b 0%,
+    #1b5e20 100%
+  );
 }
+
+
+/* =========================================================
+   2. JUNGLE BACKGROUND
+   ========================================================= */
+
 #jungle-bg {
   position: fixed;
-  left: 0; top: 0;
+  inset: 0;
+
   width: 100vw;
   height: 100vh;
+
   z-index: 1;
   pointer-events: none;
 }
+
 #trees-bg {
   position: fixed;
-  left: 0; top: 0;
+  inset: 0;
+
   width: 100vw;
   height: 100vh;
+
   z-index: 2;
   pointer-events: none;
 }
+
+
+/* =========================================================
+   3. HEADER
+   ========================================================= */
+
 .main-header {
   position: relative;
   z-index: 10;
+
   text-align: center;
-  padding: 48px 20px 24px 20px;
+
+  padding: 48px 20px 24px;
+
   color: #fff;
   background: transparent;
 }
+
 .main-header h1 {
+  margin: 0 0 8px;
+
   font-size: 2.5rem;
-  margin: 0 0 8px 0;
   letter-spacing: 2px;
-  text-shadow: 0 2px 24px #fff8, 0 0 8px #43a04799;
-  animation: popIn 1.2s cubic-bezier(.77,0,.18,1) both;
+
+  text-shadow:
+    0 2px 24px #fff8,
+    0 0 8px #43a04799;
+
+  animation: popIn 1.2s cubic-bezier(.77, 0, .18, 1) both;
 }
+
 .subtitle {
-  font-size: 1.2rem;
-  color: #a5d6a7;
   margin-bottom: 0;
+
+  color: #a5d6a7;
+
+  font-size: 1.2rem;
   letter-spacing: 1px;
+
   animation: fadeIn 1.5s 0.3s both;
 }
+
+
+/* =========================================================
+   4. ANIMATIONS
+   ========================================================= */
+
 @keyframes popIn {
-  from { opacity: 0; transform: scale(0.7); }
-  to { opacity: 1; transform: scale(1); }
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
+
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
-.project {
-  background: rgba(180,180,190,0.22);
-  border-radius: 18px;
-  box-shadow: 0 4px 24px #388e3c22;
-  margin: 32px auto 24px auto;
-  max-width: 900px;
-  padding: 32px 24px 18px 24px;
-  color: #f7f7f7;
+
+
+/* =========================================================
+   5. MAIN CONTENT AND PROJECT CARDS
+   ========================================================= */
+
+main {
   position: relative;
   z-index: 5;
+
+  width: 100%;
+  padding: 1px 20px;
 }
+
+.project {
+  position: relative;
+  z-index: 5;
+
+  max-width: 900px;
+  margin: 32px auto 24px;
+  padding: 32px 24px 18px;
+
+  color: #f7f7f7;
+
+  background: rgba(180, 180, 190, 0.22);
+
+  border-radius: 18px;
+
+  box-shadow: 0 4px 24px #388e3c22;
+
+  backdrop-filter: blur(4px);
+}
+
 .project h2 {
   color: #e0ffef;
+  margin-top: 0;
 }
-.search-controls, .sim-controls, .expr-controls {
+
+.project h3 {
+  color: #e0ffef;
+}
+
+.project p {
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   6. INPUTS AND CONTROLS
+   ========================================================= */
+
+.search-controls,
+.sim-controls,
+.expr-controls {
   display: flex;
-  gap: 12px;
-  margin: 18px 0 12px 0;
   flex-wrap: wrap;
+  gap: 12px;
+
+  margin: 18px 0 12px;
 }
-input[type="text"] {
+
+input[type="text"],
+select {
+  min-height: 38px;
+
   padding: 8px 12px;
-  border-radius: 8px;
-  border: 1px solid #388e3c;
-  font-size: 1rem;
-  background: #e0ffef;
+
   color: #0b3d0b;
+  background: #e0ffef;
+
+  border: 1px solid #388e3c;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 1rem;
 }
+
+input[type="text"] {
+  min-width: 160px;
+  flex: 1;
+}
+
+input[type="text"]:focus,
+select:focus {
+  outline: 2px solid #a5d6a7;
+  outline-offset: 2px;
+}
+
+
+/* =========================================================
+   7. BUTTONS
+   ========================================================= */
+
 button {
-  background: linear-gradient(90deg, #388e3c 0%, #43a047 100%);
+  padding: 8px 18px;
+
   color: #fff;
+
+  background: linear-gradient(
+    90deg,
+    #388e3c 0%,
+    #43a047 100%
+  );
+
   border: none;
   border-radius: 8px;
-  padding: 8px 18px;
+
+  font-family: inherit;
   font-size: 1rem;
+
   cursor: pointer;
+
   box-shadow: 0 2px 8px #388e3c33;
-  transition: background 0.2s, transform 0.2s;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
+
 button:hover {
-  background: linear-gradient(90deg, #43a047 0%, #388e3c 100%);
-  transform: scale(1.08);
+  background: linear-gradient(
+    90deg,
+    #43a047 0%,
+    #388e3c 100%
+  );
+
+  transform: scale(1.04);
+  box-shadow: 0 4px 12px #388e3c55;
 }
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:focus-visible {
+  outline: 2px solid #a5d6a7;
+  outline-offset: 3px;
+}
+
+
+/* =========================================================
+   8. OUTPUT AREAS
+   ========================================================= */
+
 pre {
-  background: #e0ffef;
-  color: #0b3d0b;
-  border-radius: 8px;
   padding: 12px;
+
+  color: #0b3d0b;
+  background: #e0ffef;
+
+  border-radius: 8px;
+
   font-size: 1rem;
+  line-height: 1.5;
+
   overflow-x: auto;
+  white-space: pre-wrap;
+
+  overflow-wrap: anywhere;
 }
+
+#searchResult,
+#exprResult {
+  min-height: 24px;
+}
+
+
+/* =========================================================
+   9. STACK AND QUEUE VISUALIZATION
+   ========================================================= */
+
 .sim-visuals {
   display: flex;
-  gap: 48px;
   justify-content: center;
+  gap: 48px;
+
   margin-top: 18px;
 }
+
+.sim-visuals > div {
+  min-width: 120px;
+}
+
 .sim-visuals h3 {
-  color: #e0ffef;
   margin-bottom: 8px;
+  color: #e0ffef;
 }
+
 .sim-visuals ul {
-  list-style: none;
-  padding: 0;
   min-width: 80px;
+  min-height: 12px;
+
+  padding: 0;
+
+  list-style: none;
 }
+
 .sim-visuals li {
-  background: #e0ffef;
-  color: #0b3d0b;
   margin: 4px 0;
-  padding: 8px 0;
+  padding: 8px 10px;
+
+  color: #0b3d0b;
+  background: #e0ffef;
+
   border-radius: 6px;
+
   text-align: center;
   font-weight: bold;
+
+  overflow-wrap: anywhere;
+
   box-shadow: 0 1px 4px #388e3c22;
-  transition: transform 0.2s;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
 }
+
 .sim-visuals li:hover {
   transform: scale(1.07);
   background: #66bb6a;
 }
+
+
+/* =========================================================
+   10. EXPRESSION TREE
+   ========================================================= */
+
 #treeVisual {
   margin-top: 18px;
   min-height: 60px;
+
+  padding: 12px 0;
+
+  font-family: monospace;
+
+  overflow-x: auto;
+  overflow-y: hidden;
 }
-footer {
+
+.tree-node {
+  display: inline-block;
+
+  margin: 0 8px;
+
   text-align: center;
+}
+
+.tree-children {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  gap: 12px;
+}
+
+.op {
+  color: #388e3c;
+
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+.leaf {
+  display: inline-block;
+
+  padding: 2px 5px;
+
+  color: #1b5e20;
+
+  font-weight: bold;
+}
+
+
+/* =========================================================
+   11. FOOTER
+   ========================================================= */
+
+footer {
+  position: relative;
+  z-index: 10;
+
+  padding: 32px 20px 18px;
+
   color: #fff;
   background: transparent;
-  padding: 32px 0 18px 0;
+
+  text-align: center;
+
   font-size: 1.1rem;
   letter-spacing: 1px;
-  z-index: 10;
-  position: relative;
 }
+
+footer p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   12. RESPONSIVE DESIGN
+   ========================================================= */
+
 @media (max-width: 900px) {
   .project {
-    padding: 12px 4px 8px 4px;
+    padding: 20px 16px;
   }
+
   .sim-visuals {
     flex-direction: column;
+    align-items: center;
     gap: 18px;
+  }
+
+  .sim-visuals > div {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .main-header {
+    padding: 36px 16px 20px;
+  }
+
+  .main-header h1 {
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  main {
+    padding: 1px 10px;
+  }
+
+  .project {
+    margin: 20px auto;
+    padding: 18px 14px;
+    border-radius: 14px;
+  }
+
+  .project h2 {
+    font-size: 1.25rem;
+  }
+
+  .search-controls,
+  .sim-controls,
+  .expr-controls {
+    flex-direction: column;
+  }
+
+  input[type="text"],
+  select,
+  button {
+    width: 100%;
+  }
+
+  .sim-visuals {
+    gap: 12px;
+  }
+
+  footer {
+    font-size: 0.9rem;
+  }
+}
+
+
+/* =========================================================
+   13. ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
